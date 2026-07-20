@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Berrycrawl.Test/Berrycrawl.Test.csproj" />
+  <Project Path="src/Berrycrawl/Berrycrawl.csproj" />
+</Solution>

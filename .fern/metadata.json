@@ -1,0 +1,15 @@
+{
+  "cliVersion": "5.72.1",
+  "generatorName": "fernapi/fern-csharp-sdk",
+  "generatorVersion": "2.75.1",
+  "generatorConfig": {
+    "client-class-name": "Berrycrawl",
+    "exported-client-class-name": "Berrycrawl",
+    "namespace": "Berrycrawl",
+    "package-id": "Berrycrawl"
+  },
+  "originGitCommit": "a392c48ac4c6239a0801aa8866d9ad06f5f10496",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual",
+  "requestedVersion": "0.1.0"
+}
