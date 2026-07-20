@@ -1,9 +1,7 @@
-name: CI and publish
-on:
-  push:
-  pull_request:
-  release:
-    types: [published]
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,9 +11,3 @@ jobs:
         with:
           dotnet-version: 9.x
       - run: dotnet test Berrycrawl.slnx -c Release
-      - if: github.event_name == 'release'
-        run: dotnet pack src/Berrycrawl/Berrycrawl.csproj -c Release -o artifacts
-      - if: github.event_name == 'release'
-        run: dotnet nuget push 'artifacts/*.nupkg' --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
