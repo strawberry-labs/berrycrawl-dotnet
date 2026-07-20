@@ -11,9 +11,6 @@ public record SearchResult : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    [JsonPropertyName("provider")]
-    public SearchResultProvider? Provider { get; set; }
-
     [JsonPropertyName("publishedDate")]
     public string? PublishedDate { get; set; }
 

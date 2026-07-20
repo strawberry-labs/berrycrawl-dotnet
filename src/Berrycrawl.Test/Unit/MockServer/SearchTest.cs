@@ -22,7 +22,6 @@ public class SearchTest : BaseMockServerTest
               "creditsUsed": 1,
               "data": [
                 {
-                  "provider": "parallel",
                   "publishedDate": "publishedDate",
                   "snippet": "snippet",
                   "source": "source",
@@ -30,7 +29,6 @@ public class SearchTest : BaseMockServerTest
                   "url": "url"
                 },
                 {
-                  "provider": "parallel",
                   "publishedDate": "publishedDate",
                   "snippet": "snippet",
                   "source": "source",
@@ -38,7 +36,6 @@ public class SearchTest : BaseMockServerTest
                   "url": "url"
                 }
               ],
-              "provider": "parallel",
               "query": "query",
               "success": true,
               "total": 1
@@ -91,7 +88,6 @@ public class SearchTest : BaseMockServerTest
               "creditsUsed": 1,
               "data": [
                 {
-                  "provider": "parallel",
                   "publishedDate": "publishedDate",
                   "snippet": "snippet",
                   "source": "source",
@@ -99,7 +95,6 @@ public class SearchTest : BaseMockServerTest
                   "url": "url"
                 }
               ],
-              "provider": "parallel",
               "query": "query",
               "success": true,
               "total": 1

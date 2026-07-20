@@ -22,6 +22,74 @@ public class RetrieveTest : BaseMockServerTest
             {
               "data": {
                 "brand": {
+                  "branding": {
+                    "colors": {
+                      "accent": "accent",
+                      "background": "background",
+                      "link": "link",
+                      "primary": "primary",
+                      "secondary": "secondary",
+                      "textPrimary": "textPrimary"
+                    },
+                    "colorScheme": "light",
+                    "components": {
+                      "buttonPrimary": {
+                        "background": "background",
+                        "borderColor": "borderColor",
+                        "borderRadius": "borderRadius",
+                        "shadow": "shadow",
+                        "textColor": "textColor"
+                      },
+                      "buttonSecondary": {
+                        "background": "background",
+                        "borderColor": "borderColor",
+                        "borderRadius": "borderRadius",
+                        "shadow": "shadow",
+                        "textColor": "textColor"
+                      },
+                      "input": {
+                        "background": "background",
+                        "borderColor": "borderColor",
+                        "borderRadius": "borderRadius",
+                        "shadow": "shadow",
+                        "textColor": "textColor"
+                      }
+                    },
+                    "images": {
+                      "favicon": "favicon",
+                      "logo": "logo",
+                      "ogImage": "ogImage"
+                    },
+                    "spacing": {
+                      "baseUnit": 1.1,
+                      "borderRadius": "borderRadius"
+                    },
+                    "typography": {
+                      "fontFamilies": {
+                        "heading": "heading",
+                        "primary": "primary"
+                      },
+                      "fontSizes": {
+                        "body": "body",
+                        "h1": "h1",
+                        "h2": "h2"
+                      },
+                      "fontStacks": {
+                        "body": [
+                          "body",
+                          "body"
+                        ],
+                        "heading": [
+                          "heading",
+                          "heading"
+                        ],
+                        "paragraph": [
+                          "paragraph",
+                          "paragraph"
+                        ]
+                      }
+                    }
+                  },
                   "colors": [
                     {
                       "hex": "hex",
@@ -147,6 +215,30 @@ public class RetrieveTest : BaseMockServerTest
             {
               "data": {
                 "brand": {
+                  "branding": {
+                    "colors": {},
+                    "colorScheme": "light",
+                    "components": {},
+                    "images": {},
+                    "spacing": {
+                      "baseUnit": 1.1
+                    },
+                    "typography": {
+                      "fontFamilies": {},
+                      "fontSizes": {},
+                      "fontStacks": {
+                        "body": [
+                          "body"
+                        ],
+                        "heading": [
+                          "heading"
+                        ],
+                        "paragraph": [
+                          "paragraph"
+                        ]
+                      }
+                    }
+                  },
                   "colors": [
                     {
                       "hex": "hex"

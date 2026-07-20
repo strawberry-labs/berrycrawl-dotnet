@@ -17,9 +17,6 @@ public record SearchResponse : IJsonOnDeserialized
     [JsonPropertyName("data")]
     public IEnumerable<SearchResult> Data { get; set; } = new List<SearchResult>();
 
-    [JsonPropertyName("provider")]
-    public required SearchResponseProvider Provider { get; set; }
-
     [JsonPropertyName("query")]
     public required string Query { get; set; }
 
