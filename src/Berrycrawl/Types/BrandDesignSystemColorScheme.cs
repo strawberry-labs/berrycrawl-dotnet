@@ -4,13 +4,15 @@ using global::System.Text.Json.Serialization;
 
 namespace Berrycrawl;
 
-[JsonConverter(typeof(SearchResultProvider.SearchResultProviderSerializer))]
+[JsonConverter(typeof(BrandDesignSystemColorScheme.BrandDesignSystemColorSchemeSerializer))]
 [Serializable]
-public readonly record struct SearchResultProvider : IStringEnum
+public readonly record struct BrandDesignSystemColorScheme : IStringEnum
 {
-    public static readonly SearchResultProvider Parallel = new(Values.Parallel);
+    public static readonly BrandDesignSystemColorScheme Light = new(Values.Light);
 
-    public SearchResultProvider(string value)
+    public static readonly BrandDesignSystemColorScheme Dark = new(Values.Dark);
+
+    public BrandDesignSystemColorScheme(string value)
     {
         Value = value;
     }
@@ -23,9 +25,9 @@ public readonly record struct SearchResultProvider : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static SearchResultProvider FromCustom(string value)
+    public static BrandDesignSystemColorScheme FromCustom(string value)
     {
-        return new SearchResultProvider(value);
+        return new BrandDesignSystemColorScheme(value);
     }
 
     public bool Equals(string? other)
@@ -41,19 +43,20 @@ public readonly record struct SearchResultProvider : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(SearchResultProvider value1, string value2) =>
+    public static bool operator ==(BrandDesignSystemColorScheme value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(SearchResultProvider value1, string value2) =>
+    public static bool operator !=(BrandDesignSystemColorScheme value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(SearchResultProvider value) => value.Value;
+    public static explicit operator string(BrandDesignSystemColorScheme value) => value.Value;
 
-    public static explicit operator SearchResultProvider(string value) => new(value);
+    public static explicit operator BrandDesignSystemColorScheme(string value) => new(value);
 
-    internal class SearchResultProviderSerializer : JsonConverter<SearchResultProvider>
+    internal class BrandDesignSystemColorSchemeSerializer
+        : JsonConverter<BrandDesignSystemColorScheme>
     {
-        public override SearchResultProvider Read(
+        public override BrandDesignSystemColorScheme Read(
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options
@@ -64,19 +67,19 @@ public readonly record struct SearchResultProvider : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new SearchResultProvider(stringValue);
+            return new BrandDesignSystemColorScheme(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            SearchResultProvider value,
+            BrandDesignSystemColorScheme value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override SearchResultProvider ReadAsPropertyName(
+        public override BrandDesignSystemColorScheme ReadAsPropertyName(
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options
@@ -87,12 +90,12 @@ public readonly record struct SearchResultProvider : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new SearchResultProvider(stringValue);
+            return new BrandDesignSystemColorScheme(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            SearchResultProvider value,
+            BrandDesignSystemColorScheme value,
             JsonSerializerOptions options
         )
         {
@@ -106,6 +109,8 @@ public readonly record struct SearchResultProvider : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string Parallel = "parallel";
+        public const string Light = "light";
+
+        public const string Dark = "dark";
     }
 }

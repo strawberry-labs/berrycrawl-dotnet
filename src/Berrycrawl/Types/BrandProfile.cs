@@ -11,6 +11,9 @@ public record BrandProfile : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    [JsonPropertyName("branding")]
+    public BrandDesignSystem? Branding { get; set; }
+
     [JsonPropertyName("colors")]
     public IEnumerable<BrandProfileColorsItem> Colors { get; set; } =
         new List<BrandProfileColorsItem>();
