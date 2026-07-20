@@ -1,9 +1,10 @@
-# Berrycrawl C# Library
+# Berrycrawl .NET SDK
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Berrycrawl%2FC%23)
 [![nuget shield](https://img.shields.io/nuget/v/Berrycrawl)](https://nuget.org/packages/Berrycrawl)
 
-The Berrycrawl C# library provides convenient access to the Berrycrawl APIs from C#.
+The official .NET SDK for scraping, crawling, searching, mapping, structured extraction, screenshots, and brand profiles.
+
+[Documentation](https://docs.berrycrawl.com) · [Dashboard](https://app.berrycrawl.com) · [GitHub](https://github.com/strawberry-labs/berrycrawl-dotnet)
 
 ## Table of Contents
 
@@ -25,7 +26,7 @@ The Berrycrawl C# library provides convenient access to the Berrycrawl APIs from
 
 ## Requirements
 
-This SDK requires:
+This SDK supports .NET Framework 4.6.2, .NET Standard 2.0, .NET 8, and .NET 9.
 
 ## Installation
 
@@ -39,13 +40,44 @@ A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
-Instantiate and use the client with the following:
+Set `BERRYCRAWL_API_KEY` to an API key from the [Berrycrawl dashboard](https://app.berrycrawl.com).
 
 ```csharp
-using global::Berrycrawl;
+using Berrycrawl;
 
-var client = new global::Berrycrawl.Berrycrawl("API_KEY");
-await client.Brand.RetrieveAsync(new BrandDto { Url = "https://stripe.com" });
+var client = new global::Berrycrawl.Berrycrawl(
+    Environment.GetEnvironmentVariable("BERRYCRAWL_API_KEY")!
+);
+
+var page = await client.ScrapeAsync(new ScrapeDto
+{
+    Url = "https://example.com/pricing"
+});
+```
+
+### Crawl and search
+
+```csharp
+var job = await client.CrawlAsync(new CrawlDto
+{
+    Url = "https://example.com/docs",
+    Limit = 50
+});
+
+var results = await client.SearchAsync(new SearchDto
+{
+    Query = "best headless browser libraries",
+    Limit = 10
+});
+```
+
+### Retrieve a brand profile
+
+```csharp
+var brand = await client.Brand.RetrieveAsync(new BrandDto
+{
+    Url = "https://stripe.com"
+});
 ```
 
 ## Environments
