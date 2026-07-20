@@ -8,8 +8,9 @@
     "namespace": "Berrycrawl",
     "package-id": "Berrycrawl"
   },
-  "originGitCommit": "a392c48ac4c6239a0801aa8866d9ad06f5f10496",
-  "originGitCommitIsDirty": true,
-  "invokedBy": "manual",
-  "requestedVersion": "0.1.0"
+  "originGitCommit": "c95262eeaa2188391010af60409ba4c9d6c2e769",
+  "originGitCommitIsDirty": false,
+  "invokedBy": "ci",
+  "requestedVersion": "0.1.2",
+  "ciProvider": "github"
 }
